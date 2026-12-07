@@ -58,8 +58,8 @@ if __name__ == "__main__":
     cli.add_argument("--dia", help="Prever 24 horas para uma data AAAA-MM-DD")
     cli.add_argument("--dados", type=Path, default=DADOS)
     args = cli.parse_args()
-    serie = carregar(args.dados)
     try:
+        serie = carregar(args.dados)
         print(json.dumps(prever_dia(serie, args.dia) if args.dia else avaliar(serie), indent=2))
-    except (KeyError, ValueError) as erro:
+    except (KeyError, ValueError, OSError, csv.Error) as erro:
         cli.exit(2, f"Histórico incompatível com o período solicitado: {erro}\n")

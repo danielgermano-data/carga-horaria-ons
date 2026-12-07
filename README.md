@@ -19,3 +19,7 @@ Para reproduzir o recorte, baixe o CSV anual e rode `python preparar.py CURVA_CA
 ## Resultado reproduzido
 
 Entre 29/01 e 31/03/2024, o erro absoluto médio foi de 2.976,11 MWmed com a semana anterior e de 2.566,92 MWmed com a média de quatro semanas. A maior média de erro deste segundo método ocorreu às 15h.
+
+## Segundo trimestre de 2024
+
+De abril a junho, repetir a semana anterior obteve erro absoluto médio de **1.883,19 MWmed**, e a média de quatro semanas obteve **1.917,80 MWmed**, em 91 dias. A ordenação dos métodos mudou em relação ao primeiro trimestre. O histórico começa em 4 de março para que cada hora de abril tenha quatro antecedentes semanais. Reproduza com `python validar_trimestre.py CURVA_CARGA_2024.csv`. O SHA-256 do CSV usado foi `0c7e02591887591ec0a1e758eeb744dcd24c69e91c09e032ce7772838676cc32`. Um CSV com carga NaN é rejeitado pelo comando de previsão com código 2.
