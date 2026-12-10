@@ -1,0 +1,10 @@
+{
+  "inicio": "2024-04-01",
+  "fim": "2024-06-30",
+  "dias": 91,
+  "mae_mwmed": {
+    "semana_anterior": 1883.19,
+    "media_quatro_semanas": 1917.8
+  },
+  "hora_com_maior_erro_da_media": 14
+}

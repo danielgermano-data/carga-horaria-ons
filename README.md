@@ -2,6 +2,19 @@
 
 Quanta carga esperar a cada hora do dia seguinte? O programa compara duas previsões sazonais. Uma repete a mesma hora de sete dias atrás. A outra calcula a média da mesma hora nas quatro semanas anteriores. A saída de avaliação mostra o erro absoluto médio de cada método em MWmed e a hora de maior erro da média.
 
+## Teste com dados públicos
+
+A reexecução com o CSV anual do ONS confirmou os **91 dias** de abril a junho de 2024. O erro absoluto médio foi de **1.883,19 MWmed** ao repetir a semana anterior e **1.917,80 MWmed** com a média das quatro semanas. [Curva de carga do ONS](https://dados.ons.org.br/dataset/curva-carga)
+
+A avaliação usa os registros horários do subsistema SE e calcula cada previsão somente com o histórico anterior ao dia avaliado. O relatório registra o período, as duas métricas e a hora de maior erro da média. A comparação descreve esse trimestre. [Resultado da execução](validacao/resultado.json) · [Verificação no GitHub Actions](https://github.com/danielgermano-data/carga-horaria-ons/actions/workflows/dados-publicos.yml)
+
+<details>
+<summary>Reproduzir com Python 3.12</summary>
+
+Baixe o [arquivo de entrada](https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CURVA_CARGA_2024.csv) como `CURVA_CARGA_2024.csv`. Na raiz do repositório, execute `python validar_trimestre.py CURVA_CARGA_2024.csv`.
+
+</details>
+
 ## Executar com Python 3.11+
 
 ~~~sh

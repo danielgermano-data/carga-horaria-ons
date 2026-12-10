@@ -1,0 +1,23 @@
+name: Validação com dados públicos
+on:
+  push:
+    branches: [main]
+    paths: ['validacao/**', '**/*.py', '.github/workflows/dados-publicos.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  reproduzir:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: curl --fail --location --silent --show-error --retry 3 --max-time 150 'https://ons-aws-prod-opendata.s3.amazonaws.com/dataset/curva-carga-ho/CURVA_CARGA_2024.csv' -o CURVA_CARGA_2024.csv
+      - run: echo '0c7e02591887591ec0a1e758eeb744dcd24c69e91c09e032ce7772838676cc32  CURVA_CARGA_2024.csv' | sha256sum --check
+      - name: Executar e comparar com o resultado publicado
+        run: |
+          python validar_trimestre.py CURVA_CARGA_2024.csv > observado.json
+          python -c "import json; from pathlib import Path; ler = lambda p: json.loads(Path(p).read_text(encoding='utf-8-sig')); assert ler('observado.json') == ler('validacao/resultado.json'), 'Resultado divergente'"
